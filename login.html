@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Configuration responsive et styles propres à l'écran de connexion -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Connexion – Boutik</title>
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <!-- Présentation de l'application et fonctionnalités principales -->
+    <section class="hero">
+      <div class="brand"><b>Boutik</b><small>Gestion de boutique</small></div>
+      <div class="pitch">
+        <h2>Votre boutique, sous contrôle.</h2>
+        <ul>
+          <li>Stock et mouvements suivis en temps réel</li>
+          <li>Ventes, achats et dépenses au même endroit</li>
+          <li>Accès adapté au rôle de chaque utilisateur</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Formulaire réel de connexion -->
+    <section class="panel">
+      <form id="f">
+        <h1 id="title">Connexion</h1>
+        <p class="sub" id="sub">
+          Entrez vos identifiants pour accéder à la boutique.
+        </p>
+        <label id="nameField" hidden
+          >Nom
+          <input id="name" type="text" autocomplete="name" maxlength="100" />
+        </label>
+        <label
+          >Adresse e-mail
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            value="admin@boutik.ml"
+            required
+            autofocus
+          />
+        </label>
+        <label
+          >Mot de passe
+          <span class="pw"
+            ><input
+              id="pw"
+              type="password"
+              autocomplete="current-password"
+              value="admin123"
+              required
+            /><button type="button" id="eye">Afficher</button></span
+          >
+        </label>
+        <label id="confirmField" hidden
+          >Confirmer le mot de passe
+          <input
+            id="pwConfirm"
+            type="password"
+            autocomplete="new-password"
+            minlength="6"
+          />
+        </label>
+        <p id="err" role="alert"></p>
+        <button class="btn" id="submit">Se connecter</button>
+        <button type="button" id="mode" class="reset">Créer un compte</button>
+        <div class="demo">
+          <span>Comptes de démonstration, cliquez pour remplir :</span>
+          <div>
+            <button type="button" data-e="admin@boutik.ml" data-p="admin123">
+              Admin
+            </button>
+          </div>
+        </div>
+        <!-- Permet de retrouver les comptes de démonstration sans accéder à l'outil développeur -->
+        <button type="button" id="reset" class="reset">
+          Problème de connexion ? Restaurer les comptes
+        </button>
+      </form>
+    </section>
+    <!-- auth.js fournit les comptes et le chiffrement ; login.js gère l'interface -->
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Métadonnées de la page et feuille de styles principale -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutik – Gestion de boutique</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- Chargement de l'authentification puis vérification avant l'affichage de l'application -->
+<script src="js/auth.js"></script>
+<script>AUTH.guard()</script>
+</head>
+<body>
+<!-- Barre latérale : identité de l'application, navigation et utilisateur connecté -->
+<aside>
+  <div class="brand"><b>Boutik</b><small>Gestion de boutique</small></div>
+  <nav id="menu"></nav>
+  <div class="me" id="me"></div>
+</aside>
+<!-- Zone principale : recherche, création et contenu de la vue courante -->
+<main>
+  <header>
+    <button id="burger" aria-label="Ouvrir le menu">Menu</button>
+    <h1 id="title"></h1>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher">
+      <button id="add" class="btn">Ajouter</button>
+    </div>
+  </header>
+  <section id="view"></section>
+</main>
+<!-- Fenêtre de formulaire et zone de notification globale -->
+<dialog id="dlg"><form id="frm"></form></dialog>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
